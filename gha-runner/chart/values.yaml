@@ -1,0 +1,6 @@
+gha-runner-scale-set:
+  githubConfigUrl: https://github.com/
+  githubConfigSecret:
+    github_token: 
+  scaleSetLabels: 
+    - self-hosted

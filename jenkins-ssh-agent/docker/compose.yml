@@ -1,0 +1,31 @@
+services:
+  jenkins-ssh-agent:
+    image: "registry.czy21.com/library/jenkins-ssh-agent:9.10.0-jdk25"
+    container_name: jenkins-ssh-agent
+    build:
+      context: /home/runner/work/script/script/server/docker/ops/jenkins-ssh-agent/build/out
+      dockerfile: Dockerfile
+    privileged: true
+    ports:
+      - "5022:22"
+    volumes:
+      - jenkins-ssh-agent-data:/home/jenkins
+      - /run/:/run/
+      - /var/run/:/var/run/
+      - /tmp/:/tmp/
+      - docker-cert:/docker-cert/client:ro
+    tmpfs:
+      - /home/jenkins/agent
+      - /home/jenkins/.jenkins
+    environment:
+      JENKINS_AGENT_SSH_PUBKEY: "<secret_value>"
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_CERT_PATH: /docker-cert/client
+      DOCKER_TLS_VERIFY: 1
+    restart: always
+
+volumes:
+  jenkins-ssh-agent-data:
+    name: jenkins-ssh-agent-data
+  docker-cert:
+    name: docker-cert
