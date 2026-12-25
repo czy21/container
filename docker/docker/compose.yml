@@ -1,0 +1,19 @@
+services:
+  docker:
+    image: "docker:29.7.2-dind"
+    container_name: docker
+    hostname: docker
+    privileged: true
+    volumes:
+      - /volume1/storage/docker-data/docker/data/:/var/lib/docker
+      - docker-cert:/certs/client
+    command:
+      - --registry-mirror=https://registry-proxy.czy21.com
+    tmpfs:
+      - /run
+      - /var/run
+    restart: always
+
+volumes:
+  docker-cert:
+    name: docker-cert

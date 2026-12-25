@@ -1,0 +1,19 @@
+
+
+x-traefik-label: &traefik-label
+  traefik.enable: true
+  traefik.http.routers.node-red.service: node-red
+  traefik.http.services.node-red.loadbalancer.server.port: 1880
+
+services:
+  node-red:
+    image: nodered/node-red:3.1.8-18-minimal
+    pull_policy: always
+    container_name: node-red
+    privileged: true
+    user: root
+    labels:
+      <<: *traefik-label
+    volumes:
+      - /volume1/storage/docker-data/node-red/data/:/data/
+    restart: always
