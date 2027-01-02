@@ -1,0 +1,27 @@
+
+
+x-traefik-label: &traefik-label
+  traefik.enable: true
+  traefik.http.routers.trafficserver.service: trafficserver
+  traefik.http.services.trafficserver.loadbalancer.server.port: 8080
+
+services:
+
+  trafficserver:
+    image: trafficserver/trafficserver:10.2.1
+    container_name: trafficserver
+    labels:
+      <<: *traefik-label
+    volumes:
+      - /volume1/storage/docker-data/trafficserver/conf/volume.config:/opt/etc/trafficserver/volume.config
+      - /volume1/storage/docker-data/trafficserver/conf/remap.config:/opt/etc/trafficserver/remap.config
+      - /volume1/storage/docker-data/trafficserver/conf/records.yaml:/opt/etc/trafficserver/records.yaml
+      - /volume1/storage/docker-data/trafficserver/conf/cache.config:/opt/etc/trafficserver/cache.config
+      - /volume1/storage/docker-data/trafficserver/conf/storage.config:/opt/etc/trafficserver/storage.config
+      - /volume1/storage/docker-data/trafficserver/conf/logging.yaml:/opt/etc/trafficserver/logging.yaml
+      - trafficserver-data:/data
+    restart: always
+
+volumes:
+  trafficserver-data:
+    name: trafficserver-data

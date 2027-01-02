@@ -1,0 +1,13 @@
+replicaCount: 1
+
+image:
+  repository: "registry.czy21.com/library/jenkins-ssh-agent"
+  tag: 9.10.0-jdk25
+  pullPolicy: Always
+
+agent:
+  publicKey: "<secret_value>"
+dind:
+  tag: 29.7.2-dind
+  registry: 
+    mirror: https://registry-proxy.czy21.com
